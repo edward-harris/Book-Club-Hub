@@ -1,0 +1,13 @@
+<h1>Club List</h1>
+
+<ul>
+{% for club in clubs %}
+    <li>
+        <a href="{% url 'club_detail' club.pk %}">
+            {{ club.name }}
+        </a>
+    </li>
+{% empty %}
+    <li>No clubs found.</li>
+{% endfor %}
+</ul>

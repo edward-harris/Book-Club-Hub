@@ -1,0 +1,13 @@
+<h1>Review List</h1>
+
+<ul>
+{% for review in reviews %}
+    <li>
+        <a href="{% url 'review_detail' review.pk %}">
+            {{ review }}
+        </a>
+    </li>
+{% empty %}
+    <li>No reviews found.</li>
+{% endfor %}
+</ul>

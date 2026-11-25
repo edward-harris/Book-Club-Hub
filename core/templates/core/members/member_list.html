@@ -1,0 +1,13 @@
+<h1>Member List</h1>
+
+<ul>
+{% for member in members %}
+    <li>
+        <a href="{% url 'member_detail' member.pk %}">
+            {{ member }}
+        </a>
+    </li>
+{% empty %}
+        <li>No members found.</li>
+{% endfor %}
+</ul>

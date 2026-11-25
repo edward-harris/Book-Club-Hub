@@ -1,0 +1,17 @@
+<h1>Meeting Detail</h1>
+
+<p>Club: {{ meeting.club }}</p>
+
+<p>Book: {{ meeting.book }}</p>
+
+<p>Date: {{ meeting.meeting_date }}</p>
+
+<p>Location: {{ meeting.location }}</p>
+
+<p>Notes: {{ meeting.notes }}</p>
+
+<p>
+    <a href="{% url 'meeting_list' %}">
+        Back to Meeting List
+    </a>
+</p>

@@ -1,0 +1,13 @@
+<h1>Meeting List</h1>
+
+<ul>
+{% for meeting in meetings %}
+    <li>
+        <a href="{% url 'meeting_detail' meeting.pk %}">
+            {{ meeting }}
+        </a>
+    </li>
+{% empty %}
+    <li>No meetings found.</li>
+{% endfor %}
+</ul>

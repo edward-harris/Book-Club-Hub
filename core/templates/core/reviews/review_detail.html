@@ -1,0 +1,17 @@
+<h1>Review Detail</h1>
+
+<p>Book: {{ review.book }}</p>
+
+<p>Member: {{ review.member }}</p>
+
+<p>Rating: {{ review.rating }}/5</p>
+
+<p>Comment: {{ review.comment }}</p>
+
+<p>Created: {{ review.created_at }}</p>
+
+<p>
+    <a href="{% url 'review_list' %}">
+        Back to Review List
+    </a>
+</p>
