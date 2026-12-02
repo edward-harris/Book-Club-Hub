@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+
+<h1>Member Form</h1>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+
+    <button type="submit">
+        Save
+    </button>
+</form>
+
+<p>
+    <a href="{% url 'member_list' %}">
+        Back to Member List
+    </a>
+</p>

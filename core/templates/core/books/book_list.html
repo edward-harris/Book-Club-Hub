@@ -1,4 +1,12 @@
+{% extends "base.html" %}
+
+{% block content %}
+
 <h1>Book List</h1>
+
+...
+
+{% endblock %}
 
 <ul>
 {% for book in books %}
@@ -10,4 +18,10 @@
 {% empty %}
     <li>No books found.</li>
 {% endfor %}
+<p>
+    <a href="{% url 'book_create' %}">
+        Add Book
+    </a>
+</p>
+
 </ul>

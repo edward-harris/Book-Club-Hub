@@ -1,4 +1,14 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+
 <h1>Club List</h1>
+<p>
+    <a href="{% url 'club_create' %}">
+        Add Club
+    </a>
+</p>
 
 <ul>
 {% for club in clubs %}

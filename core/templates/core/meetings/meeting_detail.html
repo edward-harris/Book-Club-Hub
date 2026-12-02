@@ -1,3 +1,8 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+
 <h1>Meeting Detail</h1>
 
 <p>Club: {{ meeting.club }}</p>
@@ -14,4 +19,17 @@
     <a href="{% url 'meeting_list' %}">
         Back to Meeting List
     </a>
+
 </p>
+<p>
+    <a href="{% url 'meeting_update' meeting.pk %}">
+        Edit Meeting
+    </a>
+</p>
+
+<p>
+    <a href="{% url 'meeting_delete' meeting.pk %}">
+        Delete Meeting
+    </a>
+</p>
+

@@ -11,6 +11,20 @@
 <p>Created: {{ review.created_at }}</p>
 
 <p>
+    <a href="{% url 'review_update' review.pk %}">
+        Edit Review
+    </a>
+</p>
+
+<p>
+    <a href="{% url 'review_delete' review.pk %}">
+        Delete Review
+    </a>
+</p>
+
+
+
+<p>
     <a href="{% url 'review_list' %}">
         Back to Review List
     </a>

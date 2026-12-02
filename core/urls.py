@@ -14,4 +14,39 @@ urlpatterns = [
     path("clubs/<int:pk>/", views.club_detail, name="club_detail"),
     path("meetings/<int:pk>/", views.meeting_detail, name="meeting_detail"),
     path("reviews/<int:pk>/", views.review_detail, name="review_detail"),
+    path("books/create/", views.book_create, name="book_create"),
+    path("books/<int:pk>/update/", views.book_update, name="book_update"),
+    path("books/<int:pk>/delete/", views.book_delete, name="book_delete"),
+    path("members/create/", views.member_create, name="member_create"),
+    path("members/<int:pk>/update/", views.member_update, name="member_update"),
+    path("members/<int:pk>/delete/", views.member_delete, name="member_delete"),
+    path("clubs/create/", views.club_create, name="club_create"),
+    path("clubs/<int:pk>/update/", views.club_update, name="club_update"),
+    path("clubs/<int:pk>/delete/", views.club_delete, name="club_delete"),
+    path("meetings/create/", views.meeting_create, name="meeting_create"),
+    path("meetings/<int:pk>/update/", views.meeting_update, name="meeting_update"),
+    path("meetings/<int:pk>/delete/", views.meeting_delete, name="meeting_delete"),
+    path(
+        "meetings/<int:pk>/update/",
+        views.meeting_update,
+        name="meeting_update",
+    ),
+    path(
+        "meetings/<int:pk>/delete/",
+        views.meeting_delete,
+        name="meeting_delete",
+    ),
+    path("reviews/create/", views.review_create, name="review_create"),
+
+    path(
+        "reviews/<int:pk>/update/",
+        views.review_update,
+        name="review_update"
+    ),
+
+    path(
+    "reviews/<int:pk>/delete/",
+    views.review_delete,
+    name="review_delete"
+  ),
 ]

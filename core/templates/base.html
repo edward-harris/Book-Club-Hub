@@ -1,0 +1,14 @@
+<h1>Book Club Hub</h1>
+
+<nav>
+    <a href="{% url 'book_list' %}">Books</a> |
+    <a href="{% url 'member_list' %}">Members</a> |
+    <a href="{% url 'club_list' %}">Clubs</a> |
+    <a href="{% url 'meeting_list' %}">Meetings</a> |
+    <a href="{% url 'review_list' %}">Reviews</a>
+</nav>
+
+<hr>
+
+{% block content %}
+{% endblock %}

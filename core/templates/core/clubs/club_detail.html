@@ -1,8 +1,25 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+
 <h1>Club Detail</h1>
 
 <p>Name: {{ club.name }}</p>
 
 <p>Description: {{ club.description }}</p>
+
+<p>
+    <a href="{% url 'club_update' club.pk %}">
+        Edit Club
+    </a>
+</p>
+
+<p>
+    <a href="{% url 'club_delete' club.pk %}">
+        Delete Club
+    </a>
+</p>
 
 <p>
     <a href="{% url 'club_list' %}">

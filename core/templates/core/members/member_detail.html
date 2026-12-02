@@ -1,3 +1,8 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+
 <h1>Member Detail</h1>
 
 <p>Name: {{ member.name }}</p>
@@ -5,6 +10,18 @@
 <p>Email: {{ member.email }}</p>
 
 <p>Joined: {{ member.joined_date }}</p>
+
+<p>
+    <a href="{% url 'member_update' member.pk %}">
+        Edit Member
+    </a>
+</p>
+
+<p>
+    <a href="{% url 'member_delete' member.pk %}">
+        Delete Member
+    </a>
+</p>
 
 <p>
     <a href="{% url 'member_list' %}">

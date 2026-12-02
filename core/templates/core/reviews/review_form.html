@@ -1,0 +1,26 @@
+<h1>Review Form</h1>
+
+<form method="post">
+    {% csrf_token %}
+
+    <p>Member:</p>
+      {{ form.member }}
+
+    <p>Book:</p>
+      {{ form.book }}
+
+    <p>Rating:</p>
+      {{ form.rating }}
+
+    <p>Comment:</p>
+      {{ form.comment }}
+       <button type="submit">
+        Save
+    </button>
+</form>
+
+<p>
+    <a href="{% url 'review_list' %}">
+        Back to Review List
+    </a>
+</p>

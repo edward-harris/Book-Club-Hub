@@ -1,4 +1,14 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+
 <h1>Member List</h1>
+<p>
+    <a href="{% url 'member_create' %}">
+        Add Member
+    </a>
+</p>
 
 <ul>
 {% for member in members %}

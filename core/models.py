@@ -58,4 +58,12 @@ class Meeting(models.Model):
     def __str__(self):
         return f"{self.club.name} - {self.meeting_date:%Y-%m-%d %H:%M}"
 
+class Review(models.Model):
+    member = models.ForeignKey(Member, on_delete=models.CASCADE, related_name="reviews")
+    book = models.ForeignKey(Book, on_delete=models.CASCADE, related_name="reviews")
+    rating = models.PositiveIntegerField()
+    comment = models.TextField(blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
 
+    def __str__(self):
+        return f"{self.book.title} ({self.rating}/5)"
