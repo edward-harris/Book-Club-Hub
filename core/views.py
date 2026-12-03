@@ -1,7 +1,13 @@
 
 # Create your views here.
+from .models import (
+    Book,
+    Member,
+    Club,
+    Meeting,
+    Review,
+)
 from django.shortcuts import render, get_object_or_404, redirect
-from .models import Book, Member, Club, Meeting, Review
 from .forms import BookForm, MemberForm, ClubForm
 from .forms import (
     BookForm,
@@ -323,4 +329,19 @@ def review_delete(request, pk):
         request,
         "core/reviews/review_confirm_delete.html",
         {"review": review},
+    )
+
+def home(request):
+    context = {
+        "book_count": Book.objects.count(),
+        "member_count": Member.objects.count(),
+        "club_count": Club.objects.count(),
+        "meeting_count": Meeting.objects.count(),
+        "review_count": Review.objects.count(),
+    }
+
+    return render(
+        request,
+        "core/home.html",
+        context,
     )

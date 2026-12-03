@@ -4,6 +4,7 @@ from django.contrib import admin
 from . import views
 
 urlpatterns = [
+    path("", views.home, name="home"),
     path("books/", views.book_list, name="book_list"),
     path("members/", views.member_list, name="member_list"),
     path("clubs/", views.club_list, name="club_list"),
@@ -49,4 +50,6 @@ urlpatterns = [
     views.review_delete,
     name="review_delete"
   ),
+
+  path("", views.home, name="home"),
 ]

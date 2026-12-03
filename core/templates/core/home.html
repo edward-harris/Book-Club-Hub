@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Dashboard</h1>
+
+<ul>
+    <li>Books: {{ book_count }}</li>
+    <li>Members: {{ member_count }}</li>
+    <li>Clubs: {{ club_count }}</li>
+    <li>Meetings: {{ meeting_count }}</li>
+    <li>Reviews: {{ review_count }}</li>
+</ul>
+
+{% endblock %}
