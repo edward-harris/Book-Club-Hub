@@ -1,15 +1,56 @@
 {% extends "base.html" %}
 
 {% block content %}
-
+<div class="card text-center text-bg-primary"></div>
 <h1>Dashboard</h1>
 
-<ul>
-    <li>Books: {{ book_count }}</li>
-    <li>Members: {{ member_count }}</li>
-    <li>Clubs: {{ club_count }}</li>
-    <li>Meetings: {{ meeting_count }}</li>
-    <li>Reviews: {{ review_count }}</li>
-</ul>
+<div class="row">
+
+    <div class="col-md-4 mb-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <h5>Books</h5>
+                <h2>{{ book_count }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <h5>Members</h5>
+                <h2>{{ member_count }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <h5>Clubs</h5>
+                <h2>{{ club_count }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 mb-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <h5>Meetings</h5>
+                <h2>{{ meeting_count }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 mb-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <h5>Reviews</h5>
+                <h2>{{ review_count }}</h2>
+            </div>
+        </div>
+    </div>
+
+</div>
 
 {% endblock %}

@@ -4,11 +4,8 @@
 
 <h1>Book List</h1>
 
-...
-
-{% endblock %}
-
 <ul>
+    
 {% for book in books %}
     <li>
         <a href="{% url 'book_detail' book.pk %}">
@@ -25,3 +22,5 @@
 </p>
 
 </ul>
+
+{% endblock %}
