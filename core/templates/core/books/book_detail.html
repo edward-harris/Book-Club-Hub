@@ -2,24 +2,41 @@
 
 {% block content %}
 
-<div class="card text-center text-bg-success"></div>
+<h1>Book Detail</h1>
 
-<p>Title: {{ book.title }}</p>
-    {% url 'book_list' %}
 <p>
-    
+    <strong>Title:</strong>
+    {{ book.title }}
 </p>
 
 <p>
-    <a href="{% url 'book_update' book.pk %}">
-        Edit Book
-    </a>
+    <strong>Author:</strong>
+    {{ book.author }}
 </p>
 
 <p>
-    <a href="{% url 'book_delete' book.pk %}">
-        Delete Book
-    </a>
+    <strong>Description:</strong>
+    {{ book.description }}
 </p>
+
+<p>
+    <strong>Published Year:</strong>
+    {{ book.published_year }}
+</p>
+
+<a class="btn btn-warning"
+   href="{% url 'book_update' book.pk %}">
+    Edit Book
+</a>
+
+<a class="btn btn-danger"
+   href="{% url 'book_delete' book.pk %}">
+    Delete Book
+</a>
+
+<a class="btn btn-secondary"
+   href="{% url 'book_list' %}">
+    Back
+</a>
 
 {% endblock %}

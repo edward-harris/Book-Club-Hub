@@ -2,42 +2,47 @@
 <html>
 <head>
     <title>Book Club Hub</title>
-
     <link
-        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
-        rel="stylesheet">
+<link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+    rel="stylesheet">
+
 </head>
 <body>
 
-    <h1 class="mt-3">
-        <a href="{% url 'home' %}">
+<nav class="navbar navbar-dark bg-dark">
+    <div class="container-fluid">
+
+        <a class="navbar-brand fs-4" href="{% url 'home' %}">
             Book Club Hub
         </a>
-    </h1>
 
-    <nav class="nav nav-pills mb-3">
-        <a class="nav-link" href="{% url 'book_list' %}">
-            Books
-        </a>
+        <div class="navbar-nav flex-row ms-auto">
+            <a class="nav-link px-3 text-white" href="{% url 'book_list' %}">
+                Books
+            </a>
 
-        <a class="nav-link" href="{% url 'member_list' %}">
-            Members
-        </a>
+            <a class="nav-link px-3 text-white" href="{% url 'member_list' %}">
+                Members
+            </a>
 
-        <a class="nav-link" href="{% url 'club_list' %}">
-            Clubs
-        </a>
+            <a class="nav-link px-3 text-white" href="{% url 'club_list' %}">
+                Clubs
+            </a>
 
-        <a class="nav-link" href="{% url 'meeting_list' %}">
-            Meetings
-        </a>
+            <a class="nav-link px-3 text-white" href="{% url 'meeting_list' %}">
+                Meetings
+            </a>
 
-        <a class="nav-link" href="{% url 'review_list' %}">
-            Reviews
-        </a>
-    </nav>
+            <a class="nav-link px-3 text-white" href="{% url 'review_list' %}">
+                Reviews
+            </a>
+        </div>
 
-    <hr>
+    </div>
+</nav>
+
+<div class="container-fluid mt-4">
 
     {% block content %}
     {% endblock %}
