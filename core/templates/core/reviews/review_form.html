@@ -1,3 +1,7 @@
+{% extends "base.html" %}
+
+{% block content %}
+
 <h1>Review Form</h1>
 
 <form method="post">
@@ -14,15 +18,18 @@
 
     <p>Comment:</p>
       {{ form.comment }}
-       <button type="submit">
-        Save
+        <button type="submit"
+        class="btn btn-success">
+    Save
+
     </button>
 </form>
 
 <p>
-    <a href="{% url 'review_list' %}">
-        Back to Review List
-    </a>
+<a class="btn btn-secondary"
+   href="{% url 'review_list' %}">
+    Back to Review List
+</a>
 </p>
 
 {% endblock %}

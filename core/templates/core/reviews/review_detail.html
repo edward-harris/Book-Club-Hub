@@ -1,33 +1,59 @@
-<h1>Review Detail</h1>
+{% extends "base.html" %}
 
-<p>Book: {{ review.book }}</p>
+{% block content %}
+<div class="card shadow-sm">
+    <div class="card-header bg-info text-white">
+        <h2>Review Details</h2>
+    </div>
 
-<p>Member: {{ review.member }}</p>
+    <div class="card-body">
 
-<p>Rating: {{ review.rating }}/5</p>
+        <p>
+            <strong>Book:</strong>
+            {{ review.book }}
+        </p>
 
-<p>Comment: {{ review.comment }}</p>
+        <p>
+            <strong>Member:</strong>
+            {{ review.member }}
+        </p>
 
-<p>Created: {{ review.created_at }}</p>
+        <p>
+            <strong>Rating:</strong>
+            {{ review.rating }}/5
+        </p>
 
-<p>
-    <a href="{% url 'review_update' review.pk %}">
-        Edit Review
-    </a>
-</p>
+        {% if review.comment %}
+            <p><strong>Comment:</strong></p>
 
-<p>
-    <a href="{% url 'review_delete' review.pk %}">
-        Delete Review
-    </a>
-</p>
+            <div class="border rounded p-3 bg-light">
+                {{ review.comment }}
+            </div>
+        {% endif %}
 
+        {% if review.created_at %}
+            <p class="text-muted mt-3">
+                Created: {{ review.created_at }}
+            </p>
+        {% endif %}
 
+    </div>
 
-<p>
-    <a href="{% url 'review_list' %}">
-        Back to Review List
-    </a>
-</p>
+    <div class="card-footer">
+        <a href="{% url 'review_update' review.pk %}" class="btn btn-warning">
+            Edit Review
+        </a>
 
+        <a href="{% url 'review_delete' review.pk %}" class="btn btn-danger">
+            Delete Review
+        </a>
+
+        <a href="{% url 'review_list' %}" class="btn btn-secondary">
+            Back to Reviews
+        </a>
+    </div>
+</div>
 {% endblock %}
+
+
+

@@ -13,6 +13,8 @@
     <thead>
         <tr>
             <th>Title</th>
+            <th>Author</th>
+            <th>Published Year</th>
         </tr>
     </thead>
 
@@ -24,13 +26,21 @@
                     {{ book.title }}
                 </a>
             </td>
+            <td>{{ book.author }}</td>
+            <td>{{ book.published_year }}</td>
         </tr>
     {% empty %}
         <tr>
-            <td>No books found.</td>
+            <td colspan="3">No books found.</td>
         </tr>
     {% endfor %}
+
     </tbody>
+    
+    <a class="btn btn-secondary"
+   href="{% url 'book_list' %}">
+    Return
+</a>
 </table>
 
 {% endblock %}

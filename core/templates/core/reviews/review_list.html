@@ -4,16 +4,46 @@
 
 <h1>Review List</h1>
 
-<ul>
-{% for review in reviews %}
-    <li>
-        <a href="{% url 'review_detail' review.pk %}">
-            {{ review }}
-        </a>
-    </li>
-{% empty %}
-    <li>No reviews found.</li>
-{% endfor %}
-</ul>
+<a class="btn btn-primary mb-3"
+   href="{% url 'review_create' %}">
+    Add Review
+</a>
+
+<table class="table table-striped table-hover">
+    <thead>
+        <tr>
+            <th>Book</th>
+            <th>Rating</th>
+        </tr>
+    </thead>
+
+    <tbody>
+    {% for review in reviews %}
+        <tr>
+            <td>
+                <a href="{% url 'review_detail' review.pk %}">
+                    {{ review.book }}
+                </a>
+            </td>
+            <td>{{ review.rating }}/5</td>
+        </tr>
+
+        {% empty %}
+
+        <tr>
+            <td colspan="2">No reviews found.</td>
+        </tr>
+        <a class="btn btn-secondary"
+        href="{% url 'review_list' %}">
+    Back
+</a>
+
+    {% endfor %}
+
+
+    </tbody>
+
+
+</table>
 
 {% endblock %}

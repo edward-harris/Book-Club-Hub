@@ -2,31 +2,27 @@
 
 {% block content %}
 
-
 <h1>Member Detail</h1>
 
-<p>Name: {{ member.name }}</p>
+<p><strong>Name:</strong> {{ member.name }}</p>
 
-<p>Email: {{ member.email }}</p>
+<p><strong>Email:</strong> {{ member.email }}</p>
 
-<p>Joined: {{ member.joined_date }}</p>
+<p><strong>Joined:</strong> {{ member.joined_date }}</p>
 
-<p>
-    <a href="{% url 'member_update' member.pk %}">
-        Edit Member
-    </a>
-</p>
+<a class="btn btn-warning me-2"
+   href="{% url 'member_update' member.pk %}">
+    Edit Member
+</a>
 
-<p>
-    <a href="{% url 'member_delete' member.pk %}">
-        Delete Member
-    </a>
-</p>
+<a class="btn btn-danger me-2"
+   href="{% url 'member_delete' member.pk %}">
+    Delete Member
+</a>
 
-<p>
-    <a href="{% url 'member_list' %}">
-        Back to Member List
-    </a>
-</p>
+<a class="btn btn-secondary"
+   href="{% url 'member_list' %}">
+    Back
+</a>
 
 {% endblock %}
