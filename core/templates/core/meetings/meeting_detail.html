@@ -2,38 +2,44 @@
 
 {% block content %}
 
+<div class="card">
+    <div class="card-header">
+        Meeting Detail
+    </div>
 
-<h1>Meeting Detail</h1>
+    <div class="card-body">
+        <p><strong>Club:</strong> {{ meeting.club }}</p>
 
-<p>Club: {{ meeting.club }}</p>
+        <p><strong>Book:</strong> {{ meeting.book }}</p>
 
-<p>Book: {{ meeting.book }}</p>
+        <p><strong>Date:</strong> {{ meeting.meeting_date }}</p>
 
-<p>Date: {{ meeting.meeting_date }}</p>
+        <p><strong>Location:</strong> {{ meeting.location }}</p>
 
-<p>Location: {{ meeting.location }}</p>
-
-<p>Notes: {{ meeting.notes }}</p>
-
-<p>
-    <a href="{% url 'meeting_update' meeting.pk %}">
-        Edit Meeting
-    </a>
+        <p>
+            <strong>Notes:</strong>
+            {% if meeting.notes %}
+                {{ meeting.notes }}
+             {% else %}
+                No notes available.
+            {% endif %}
 </p>
+        <a class="btn btn-warning me-2"
+           href="{% url 'meeting_update' meeting.pk %}">
+            Edit Meeting
+        </a>
 
-<p>
-    <a href="{% url 'meeting_delete' meeting.pk %}">
-        Delete Meeting
-    </a>
-</p>
+        <a class="btn btn-danger me-2"
+           href="{% url 'meeting_delete' meeting.pk %}">
+            Delete Meeting
+        </a>
 
-
-<p>
-    <a href="{% url 'meeting_list' %}">
-        Back to Meeting List
-    </a>
-
-</p>
+        <a class="btn btn-secondary"
+           href="{% url 'meeting_list' %}">
+            Back
+        </a>
+    </div>
+</div>
 
 {% endblock %}
 

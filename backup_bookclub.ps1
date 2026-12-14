@@ -1,10 +1,8 @@
 # Create timestamp
 $Date = Get-Date -Format "yyyy-MM-dd_HH-mm"
 
-# Stage everything
 git add .
 
-# Check whether anything changed
 git diff --cached --quiet
 
 if ($LASTEXITCODE -eq 0) {
@@ -12,7 +10,8 @@ if ($LASTEXITCODE -eq 0) {
 }
 else {
     git commit -m "Book-Club-Hub Backup $Date"
-    Write-Host "Backup complete!" -ForegroundColor Green
+    git push origin master
+    Write-Host "Backup pushed to GitHub!" -ForegroundColor Green
 }
 
 git status
