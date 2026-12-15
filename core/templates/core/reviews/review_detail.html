@@ -21,15 +21,16 @@
         <p>
             <strong>Rating:</strong>
             {{ review.rating }}/5
+        <span class="border rounded p-2 bg-light d-inline-block">
+            {% if review.comment %}
+                {{ review.comment }}
+            {% else %}
+                No comment available.
+             {% endif %}
+        </span>
         </p>
 
-        {% if review.comment %}
-            <p><strong>Comment:</strong></p>
 
-            <div class="border rounded p-3 bg-light">
-                {{ review.comment }}
-            </div>
-        {% endif %}
 
         {% if review.created_at %}
             <p class="text-muted mt-3">
@@ -37,7 +38,16 @@
             </p>
         {% endif %}
 
+ <p><strong>Comment:</strong></p>
+
+    <div class="border rounded p-3 bg-light">
+        {% if review.comment %}
+            {{ review.comment }}
+        {% else %}
+            No comment available.
+        {% endif %}
     </div>
+</div>
 
     <div class="card-footer">
         <a href="{% url 'review_update' review.pk %}" class="btn btn-warning">
