@@ -7,29 +7,18 @@
 <form method="post">
     {% csrf_token %}
 
-    <p>Member:</p>
-      {{ form.member }}
+    {{ form.as_p }}
 
-    <p>Book:</p>
-      {{ form.book }}
+    <div class="d-flex gap-2 mt-3">
+        <button type="submit" class="btn btn-success">
+            Save
+        </button>
 
-    <p>Rating:</p>
-      {{ form.rating }}
-
-    <p>Comment:</p>
-      {{ form.comment }}
-        <button type="submit"
-        class="btn btn-success">
-    Save
-
-    </button>
+        <a class="btn btn-secondary"
+           href="{% url 'review_list' %}">
+            Back
+        </a>
+    </div>
 </form>
-
-<p>
-<a class="btn btn-secondary"
-   href="{% url 'review_list' %}">
-    Back to Review List
-</a>
-</p>
 
 {% endblock %}

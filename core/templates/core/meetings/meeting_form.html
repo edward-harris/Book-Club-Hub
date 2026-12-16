@@ -2,22 +2,21 @@
 
 {% block content %}
 
-
 <h1>Meeting Form</h1>
 
 <form method="post">
     {% csrf_token %}
+
     {{ form.as_p }}
 
-    <button type="submit">
+    <button type="submit" class="btn btn-success me-2">
         Save
     </button>
-</form>
 
-<p>
-    <a href="{% url 'meeting_list' %}">
-        Back to Meeting List
+    <a class="btn btn-secondary"
+       href="{% url 'meeting_list' %}">
+        Back
     </a>
-</p>
+</form>
 
 {% endblock %}

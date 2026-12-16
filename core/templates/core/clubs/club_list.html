@@ -8,14 +8,6 @@
    href="{% url 'club_create' %}">
     Add Club
 </a>
-<table class="table table-striped table-hover">
-    <thead>
-        <tr>
-            <th>Title</th>
-            <th>Author</th>
-            <th>Published Year</th>
-        </tr>
-    </thead>
 
 <table class="table table-striped table-hover">
     <thead>
@@ -39,10 +31,6 @@
         </tr>
     {% endfor %}
     </tbody>
-    <a class="btn btn-secondary"
-   href="{% url 'club_list' %}">
-    Return
-</a>
 </table>
 
 {% endblock %}
