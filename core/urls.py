@@ -1,7 +1,13 @@
 from django.urls import path
 from django.contrib import admin
 from . import views
-from .api_views import BookListAPIView
+from .api_views import (
+    BookListAPIView,
+    MemberListAPIView,
+    ClubListAPIView,
+    MeetingListAPIView,
+    ReviewListAPIView,
+)
 
 urlpatterns = [
     path("", views.home, name="home"),
@@ -9,6 +15,11 @@ urlpatterns = [
     "api/books/",
     BookListAPIView.as_view(),
     name="api_book_list",
+    ),
+    path(
+    "api/members/",
+    MemberListAPIView.as_view(),
+    name="api_member_list",
     ),
     path("books/", views.book_list, name="book_list"),
     path("members/", views.member_list, name="member_list"),
@@ -56,4 +67,27 @@ urlpatterns = [
     name="review_delete"
   ),
 
+    path(
+    "api/members/",
+    MemberListAPIView.as_view(),
+    name="api_member_list",
+    ),
+
+    path(
+    "api/clubs/",
+    ClubListAPIView.as_view(),
+    name="api_club_list",
+    ),
+
+    path(
+    "api/meetings/",
+    MeetingListAPIView.as_view(),
+    name="api_meeting_list",
+),
+
+    path(
+        "api/reviews/",
+        ReviewListAPIView.as_view(),
+        name="api_review_list",
+    ),
 ]
