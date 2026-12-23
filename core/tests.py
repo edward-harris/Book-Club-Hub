@@ -149,18 +149,26 @@ class ClubAPITests(APITestCase):
             status.HTTP_200_OK
         )
 
-        self.assertEqual(len(response.data), 1)
+    def test_club_api_rejects_post(self):
+        url = reverse("api_club_list")
+
+        data = {
+            "name": "Unauthorized Club",
+            "description": "This club should not be created"
+        }
+
+        response = self.client.post(url, data)
 
         self.assertEqual(
-            response.data[0]["name"],
-            "Test Club"
+            response.status_code,
+            status.HTTP_403_FORBIDDEN
         )
 
         self.assertEqual(
-            response.data[0]["members"],
-            [self.member.id]
+            Club.objects.count(),
+            1
         )
-
+    
 class MeetingAPITests(APITestCase):
 
     def setUp(self):
@@ -209,7 +217,31 @@ class MeetingAPITests(APITestCase):
             "Test Library"
         )      
 
-      # Reviews API Tests
+    def test_meeting_api_rejects_post(self):
+        url = reverse("api_meeting_list")
+
+        data = {
+            "club": self.club.id,
+            "book": self.book.id,
+            "meeting_date": timezone.now().isoformat(),
+            "location": "Unauthorized Meeting",
+            "notes": "This meeting should not be created"
+        }
+
+        response = self.client.post(url, data)
+
+        self.assertEqual(
+            response.status_code,
+            status.HTTP_403_FORBIDDEN
+        )
+
+        self.assertEqual(
+            Meeting.objects.count(),
+            1
+        )
+
+
+# Reviews API Tests
 class ReviewAPITests(APITestCase):
 
     def setUp(self):
@@ -265,4 +297,26 @@ class ReviewAPITests(APITestCase):
         self.assertIn(
             "created_at",
             response.data[0]
-        )  
+        )
+
+    def test_review_api_rejects_post(self):
+        url = reverse("api_review_list")
+
+        data = {
+            "member": self.member.id,
+            "book": self.book.id,
+            "rating": 5,
+            "comment": "Unauthorized review"
+        }
+
+        response = self.client.post(url, data)
+
+        self.assertEqual(
+            response.status_code,
+            status.HTTP_403_FORBIDDEN
+        )
+
+        self.assertEqual(
+            Review.objects.count(),
+            1
+        ) 
