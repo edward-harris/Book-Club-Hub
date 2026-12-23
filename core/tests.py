@@ -1,4 +1,5 @@
 from django.urls import reverse
+from django.contrib.auth import get_user_model
 from rest_framework import status
 from rest_framework.test import APITestCase
 from django.utils import timezone
@@ -30,7 +31,48 @@ class BookAPITests(APITestCase):
             "Test Book"
         )
 
+    def test_book_api_rejects_post(self):
+        url = reverse("api_book_list")
 
+        data = {
+            "title": "Unauthorized Book",
+            "author": "Test Author",
+            "published_year": 2026
+        }
+
+        response = self.client.post(url, data)
+
+    def test_authenticated_user_cannot_post(self):
+        User = get_user_model()
+
+        user = User.objects.create_user(
+            username="testuser",
+            password="TestPassword123!"
+        )
+
+        self.client.force_authenticate(user=user)
+
+        url = reverse("api_book_list")
+
+        response = self.client.post(
+            url,
+            {
+                "title": "Another Test Book",
+                "author": "Test Author",
+                "published_year": 2026
+            }
+        )
+        self.assertEqual(
+            response.status_code,
+            status.HTTP_405_METHOD_NOT_ALLOWED
+        )
+
+
+        self.assertEqual(
+            Book.objects.count(),
+            1
+        )
+ 
 # Members API Tests
 class MemberAPITests(APITestCase):
 
@@ -59,6 +101,26 @@ class MemberAPITests(APITestCase):
         self.assertNotIn(
             "email",
             response.data[0]
+        )
+
+    def test_member_api_rejects_post(self):
+        url = reverse("api_member_list")
+
+        data = {
+            "name": "Unauthorized Member",
+            "email": "unauthorized@example.com"
+        }
+
+        response = self.client.post(url, data)
+
+        self.assertEqual(
+            response.status_code,
+            status.HTTP_403_FORBIDDEN
+        )
+
+        self.assertEqual(
+            Member.objects.count(),
+            1
         )
 
 
@@ -98,8 +160,7 @@ class ClubAPITests(APITestCase):
             response.data[0]["members"],
             [self.member.id]
         )
- 
- # Meetings API Tests
+
 class MeetingAPITests(APITestCase):
 
     def setUp(self):
