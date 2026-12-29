@@ -3,6 +3,7 @@ import './App.css'
 
 function App() {
   const [books, setBooks] = useState([])
+  const [members, setMembers] = useState([])
   const [error, setError] = useState('')
 
   useEffect(() => {
@@ -21,9 +22,24 @@ function App() {
       }
     }
 
-    fetchBooks()
-  }, [])
+    const fetchMembers = async () => {
+      try {
+        const response = await fetch('/api/members/')
 
+        if (!response.ok) {
+          throw new Error('Failed to fetch members')
+        }
+
+        const data = await response.json()
+        setMembers(data)
+      } catch (err) {
+        setError(err.message)
+      }
+    }
+    fetchBooks()
+    fetchMembers()
+  }, [])
+  
   return (
     <main>
       <h1>Book Club Hub</h1>
@@ -42,6 +58,19 @@ function App() {
           </li>
         ))}
       </ul>
+            <h2>Members</h2>
+
+      {members.length === 0 ? (
+        <p>No members to display yet.</p>
+      ) : (
+        <ul>
+          {members.map((member) => (
+            <li key={member.id}>
+              <strong>{member.name}</strong>
+            </li>
+          ))}
+        </ul>
+      )}
     </main>
   )
 }
