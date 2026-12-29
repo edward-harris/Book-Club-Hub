@@ -143,7 +143,13 @@ function App() {
             <li key={meeting.id}>
               <strong>Meeting #{meeting.id}</strong>
               <br />
-              Date: {meeting.meeting_date}
+              Date: {new Date(meeting.meeting_date).toLocaleDateString('en-US', {
+              year: 'numeric',
+              month: 'long',
+              day: 'numeric',
+              timeZone: 'UTC'
+})}
+
               <br />
               Location: {meeting.location}
             </li>
