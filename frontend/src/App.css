@@ -182,3 +182,7 @@
     border-right-color: var(--border);
   }
 }
+main ul {
+  list-style-position: inside;
+  padding-left: 0;
+}
