@@ -4,6 +4,8 @@ import './App.css'
 function App() {
   const [books, setBooks] = useState([])
   const [members, setMembers] = useState([])
+  const [clubs, setClubs] = useState([])
+
   const [error, setError] = useState('')
 
   useEffect(() => {
@@ -36,8 +38,23 @@ function App() {
         setError(err.message)
       }
     }
+    const fetchClubs = async () => {
+  try {
+    const response = await fetch('/api/clubs/')
+
+    if (!response.ok) {
+      throw new Error('Failed to fetch clubs')
+    }
+
+    const data = await response.json()
+    setClubs(data)
+  } catch (err) {
+    setError(err.message)
+  }
+}
     fetchBooks()
     fetchMembers()
+    fetchClubs()
   }, [])
   
   return (
@@ -67,6 +84,19 @@ function App() {
           {members.map((member) => (
             <li key={member.id}>
               <strong>{member.name}</strong>
+            </li>
+          ))}
+        </ul>
+      )}
+            <h2>Clubs</h2>
+
+      {clubs.length === 0 ? (
+        <p>No clubs to display yet.</p>
+      ) : (
+        <ul>
+          {clubs.map((club) => (
+            <li key={club.id}>
+              <strong>{club.name}</strong>
             </li>
           ))}
         </ul>
