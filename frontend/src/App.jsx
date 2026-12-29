@@ -6,6 +6,7 @@ function App() {
   const [members, setMembers] = useState([])
   const [clubs, setClubs] = useState([])
   const [meetings, setMeetings] = useState([])
+  const [reviews, setReviews] = useState([])
   const [error, setError] = useState('')
 
 
@@ -67,10 +68,25 @@ function App() {
         setError(err.message)
       }
     }
+        const fetchReviews = async () => {
+      try {
+        const response = await fetch('/api/reviews/')
+
+        if (!response.ok) {
+          throw new Error('Failed to fetch reviews')
+        }
+
+        const data = await response.json()
+        setReviews(data)
+      } catch (err) {
+        setError(err.message)
+      }
+    }
     fetchBooks()
     fetchMembers()
     fetchClubs()
     fetchMeetings()
+    fetchReviews()
   }, [])
   
   return (
@@ -130,6 +146,23 @@ function App() {
               Date: {meeting.meeting_date}
               <br />
               Location: {meeting.location}
+            </li>
+          ))}
+        </ul>
+      )}
+            <h2>Reviews</h2>
+
+      {reviews.length === 0 ? (
+        <p>No reviews to display yet.</p>
+      ) : (
+        <ul>
+          {reviews.map((review) => (
+            <li key={review.id}>
+              <strong>Review #{review.id}</strong>
+              <br />
+              Rating: {review.rating}/5
+              <br />
+              Comment: {review.comment || 'No comment provided'}
             </li>
           ))}
         </ul>
