@@ -5,8 +5,9 @@ function App() {
   const [books, setBooks] = useState([])
   const [members, setMembers] = useState([])
   const [clubs, setClubs] = useState([])
-
+  const [meetings, setMeetings] = useState([])
   const [error, setError] = useState('')
+
 
   useEffect(() => {
     const fetchBooks = async () => {
@@ -52,9 +53,24 @@ function App() {
     setError(err.message)
   }
 }
+    const fetchMeetings = async () => {
+      try {
+        const response = await fetch('/api/meetings/')
+
+        if (!response.ok) {
+          throw new Error('Failed to fetch meetings')
+        }
+
+        const data = await response.json()
+        setMeetings(data)
+      } catch (err) {
+        setError(err.message)
+      }
+    }
     fetchBooks()
     fetchMembers()
     fetchClubs()
+    fetchMeetings()
   }, [])
   
   return (
@@ -97,6 +113,23 @@ function App() {
           {clubs.map((club) => (
             <li key={club.id}>
               <strong>{club.name}</strong>
+            </li>
+          ))}
+        </ul>
+      )}
+      <h2>Meetings</h2>
+
+      {meetings.length === 0 ? (
+        <p>No meetings to display yet.</p>
+      ) : (
+        <ul>
+          {meetings.map((meeting) => (
+            <li key={meeting.id}>
+              <strong>Meeting #{meeting.id}</strong>
+              <br />
+              Date: {meeting.meeting_date}
+              <br />
+              Location: {meeting.location}
             </li>
           ))}
         </ul>
