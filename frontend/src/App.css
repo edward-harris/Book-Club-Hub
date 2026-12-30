@@ -186,3 +186,11 @@ main ul {
   list-style-position: inside;
   padding-left: 0;
 }
+.card {
+  background-color: #f8f9fa;
+  border-radius: 12px;
+  padding: 24px;
+  margin: 20px auto;
+  max-width: 600px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}

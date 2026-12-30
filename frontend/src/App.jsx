@@ -92,35 +92,42 @@ function App() {
   return (
     <main>
       <h1>Book Club Hub</h1>
-      <h2>Books</h2>
+      <section className="card">
+        <h2>Books</h2>
 
-      {error && <p>Error: {error}</p>}
+        {error && <p>Error: {error}</p>}
 
-      {books.length === 0 && !error && (
-        <p>No books to display yet.</p>
-      )}
+        {books.length === 0 && !error && (
+          <p>No books to display yet.</p>
+        )}
 
-      <ul>
-        {books.map((book) => (
-          <li key={book.id}>
-            <strong>{book.title}</strong> by {book.author}
-          </li>
-        ))}
-      </ul>
-            <h2>Members</h2>
-
-      {members.length === 0 ? (
-        <p>No members to display yet.</p>
-      ) : (
         <ul>
-          {members.map((member) => (
-            <li key={member.id}>
-              <strong>{member.name}</strong>
+          {books.map((book) => (
+            <li key={book.id}>
+              <strong>{book.title}</strong> by {book.author}
             </li>
           ))}
         </ul>
-      )}
-            <h2>Clubs</h2>
+      </section>
+
+      <section className="card">
+        <h2>Members</h2>
+
+        {members.length === 0 ? (
+          <p>No members to display yet.</p>
+        ) : (
+          <ul>
+            {members.map((member) => (
+              <li key={member.id}>
+                <strong>{member.name}</strong>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+
+      <section className="card">
+        <h2>Clubs</h2>
 
       {clubs.length === 0 ? (
         <p>No clubs to display yet.</p>
@@ -133,6 +140,9 @@ function App() {
           ))}
         </ul>
       )}
+      </section>
+
+      <section className="card">
       <h2>Meetings</h2>
 
       {meetings.length === 0 ? (
@@ -156,7 +166,10 @@ function App() {
           ))}
         </ul>
       )}
-            <h2>Reviews</h2>
+      </section>
+
+      <section className="card">
+        <h2>Reviews</h2>
 
       {reviews.length === 0 ? (
         <p>No reviews to display yet.</p>
@@ -173,6 +186,7 @@ function App() {
           ))}
         </ul>
       )}
+      </section>
     </main>
   )
 }
