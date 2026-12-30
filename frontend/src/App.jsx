@@ -92,8 +92,15 @@ function App() {
   return (
     <main>
       <h1>Book Club Hub</h1>
+      <nav className="dashboard-nav" aria-label="Book Club Hub sections">
+  <a href="#books">Books</a>
+  <a href="#members">Members</a>
+  <a href="#clubs">Clubs</a>
+  <a href="#meetings">Meetings</a>
+  <a href="#reviews">Reviews</a>
+</nav>
       <div className="dashboard-grid">
-        <section className="card">
+        <section id="books" className="card">
           <h2>Books</h2>
 
           {error && <p>Error: {error}</p>}
@@ -111,7 +118,7 @@ function App() {
           </ul>
         </section>
 
-        <section className="card">
+        <section id="members" className="card">
           <h2>Members</h2>
 
           {members.length === 0 ? (
@@ -127,7 +134,7 @@ function App() {
           )}
         </section>
 
-        <section className="card">
+        <section id="clubs" className="card">
           <h2>Clubs</h2>
 
           {clubs.length === 0 ? (
@@ -143,7 +150,7 @@ function App() {
           )}
         </section>
 
-        <section className="card">
+        <section id="meetings" className="card">
           <h2>Meetings</h2>
 
           {meetings.length === 0 ? (
@@ -168,7 +175,7 @@ function App() {
           )}
         </section>
 
-        <section className="card">
+        <section id="reviews" className="card">
           <h2>Reviews</h2>
 
           {reviews.length === 0 ? (
