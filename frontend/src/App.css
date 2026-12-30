@@ -194,3 +194,25 @@ main ul {
   max-width: 600px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.dashboard-grid .card {
+  width: auto;
+  max-width: none;
+  margin: 0;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+@media (max-width: 768px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+}

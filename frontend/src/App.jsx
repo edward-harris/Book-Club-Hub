@@ -92,101 +92,102 @@ function App() {
   return (
     <main>
       <h1>Book Club Hub</h1>
-      <section className="card">
-        <h2>Books</h2>
+      <div className="dashboard-grid">
+        <section className="card">
+          <h2>Books</h2>
 
-        {error && <p>Error: {error}</p>}
+          {error && <p>Error: {error}</p>}
 
-        {books.length === 0 && !error && (
-          <p>No books to display yet.</p>
-        )}
+          {books.length === 0 && !error && (
+            <p>No books to display yet.</p>
+          )}
 
-        <ul>
-          {books.map((book) => (
-            <li key={book.id}>
-              <strong>{book.title}</strong> by {book.author}
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section className="card">
-        <h2>Members</h2>
-
-        {members.length === 0 ? (
-          <p>No members to display yet.</p>
-        ) : (
           <ul>
-            {members.map((member) => (
-              <li key={member.id}>
-                <strong>{member.name}</strong>
+            {books.map((book) => (
+              <li key={book.id}>
+                <strong>{book.title}</strong> by {book.author}
               </li>
             ))}
           </ul>
-        )}
-      </section>
+        </section>
 
-      <section className="card">
-        <h2>Clubs</h2>
+        <section className="card">
+          <h2>Members</h2>
 
-      {clubs.length === 0 ? (
-        <p>No clubs to display yet.</p>
-      ) : (
-        <ul>
-          {clubs.map((club) => (
-            <li key={club.id}>
-              <strong>{club.name}</strong>
-            </li>
-          ))}
-        </ul>
-      )}
-      </section>
+          {members.length === 0 ? (
+            <p>No members to display yet.</p>
+          ) : (
+            <ul>
+              {members.map((member) => (
+                <li key={member.id}>
+                  <strong>{member.name}</strong>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
 
-      <section className="card">
-      <h2>Meetings</h2>
+        <section className="card">
+          <h2>Clubs</h2>
 
-      {meetings.length === 0 ? (
-        <p>No meetings to display yet.</p>
-      ) : (
-        <ul>
-          {meetings.map((meeting) => (
-            <li key={meeting.id}>
-              <strong>Meeting #{meeting.id}</strong>
-              <br />
-              Date: {new Date(meeting.meeting_date).toLocaleDateString('en-US', {
-              year: 'numeric',
-              month: 'long',
-              day: 'numeric',
-              timeZone: 'UTC'
-})}
+          {clubs.length === 0 ? (
+            <p>No clubs to display yet.</p>
+          ) : (
+            <ul>
+              {clubs.map((club) => (
+                <li key={club.id}>
+                  <strong>{club.name}</strong>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
 
-              <br />
-              Location: {meeting.location}
-            </li>
-          ))}
-        </ul>
-      )}
-      </section>
+        <section className="card">
+          <h2>Meetings</h2>
 
-      <section className="card">
-        <h2>Reviews</h2>
+          {meetings.length === 0 ? (
+            <p>No meetings to display yet.</p>
+          ) : (
+            <ul>
+              {meetings.map((meeting) => (
+                <li key={meeting.id}>
+                  <strong>Meeting #{meeting.id}</strong>
+                  <br />
+                  Date: {new Date(meeting.meeting_date).toLocaleDateString('en-US', {
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric',
+                    timeZone: 'UTC'
+                  })}
+                  <br />
+                  Location: {meeting.location}
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
 
-      {reviews.length === 0 ? (
-        <p>No reviews to display yet.</p>
-      ) : (
-        <ul>
-          {reviews.map((review) => (
-            <li key={review.id}>
-              <strong>Review #{review.id}</strong>
-              <br />
-              Rating: {review.rating}/5
-              <br />
-              Comment: {review.comment || 'No comment provided'}
-            </li>
-          ))}
-        </ul>
-      )}
-      </section>
+        <section className="card">
+          <h2>Reviews</h2>
+
+          {reviews.length === 0 ? (
+            <p>No reviews to display yet.</p>
+          ) : (
+            <ul>
+              {reviews.map((review) => (
+                <li key={review.id}>
+                  <strong>Review #{review.id}</strong>
+                  <br />
+                  Rating: {review.rating}/5
+                  <br />
+                  Comment: {review.comment || 'No comment provided'}
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      </div>
     </main>
   )
 }
